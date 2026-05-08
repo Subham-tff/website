@@ -99,17 +99,3 @@ if (canvas && context) {
 
   drawNetwork();
 }
-
-document.querySelectorAll("[data-copy]").forEach((button) => {
-  button.addEventListener("click", async () => {
-    const message = button.dataset.copy;
-    const status = document.querySelector(".copy-status");
-
-    try {
-      await navigator.clipboard.writeText(message);
-      status.textContent = "Message copied. Paste it in your email reply.";
-    } catch {
-      status.textContent = message;
-    }
-  });
-});
